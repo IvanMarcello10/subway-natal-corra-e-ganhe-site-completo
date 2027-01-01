@@ -4,100 +4,253 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Subway Natal — Corra e Ganhe</title>
-  <meta name="description" content="Subway Natal: corra pelos trilhos nevados, desvie dos obstáculos e dispute prêmios com saque via PIX.">
+  <meta name="description" content="Subway Natal: corra pelos trilhos nevados, desvie dos obstáculos e dispute prêmios.">
   <meta name="theme-color" content="#060a12">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
 
-  <!-- Preload dos fundos que existem no repo -->
-  <link rel="preload" as="image" href="images/57_fundocelular.webp" media="(max-width: 899px)">
-  <link rel="preload" as="image" href="images/58_fundo.webp" media="(min-width: 900px)">
-
-  <!-- Prefetch do jogo (se existir em subway/game/) -->
-  <link rel="prefetch" as="script" href="subway/game/js/dependencies.bundle.js?v=n4">
-  <link rel="prefetch" as="script" href="subway/game/js/index.js?v=69">
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css?v=88">
-  <link rel="stylesheet" href="css/copa-tower-theme.css?v=88">
-  <link rel="stylesheet" href="css/reference-home.css?v=88">
-  <link rel="stylesheet" href="css/auth-premium.css?v=88">
-  <link rel="stylesheet" href="css/natal-theme.css?v=88">
-
-  <!-- Favicon (fallback se a logo não existir) -->
-  <link rel="icon" href="images/1_utils.png">
+  <link rel="stylesheet" href="css/style.css?v=90">
+  <link rel="stylesheet" href="css/reference-home.css?v=90">
 
   <style>
-    html,body{margin:0;background:#060a12;color:#e8f5ff}
+    html,body{margin:0;background:#060a12;color:#e8f5ff;font-family:'Poppins',sans-serif;overflow-x:hidden}
     .page{display:none}.page.active{display:block}
   </style>
-
-  <script>
-    // Logo e nome da marca (usa imagem que existe no repo)
-    window.__BRAND_LOGO = "images/1_utils.png";
-    window.__BRAND_NOME = "Subway Natal";
-    try {
-      if (window.__BRAND_LOGO) localStorage.setItem('hw_site_logo', window.__BRAND_LOGO);
-      if (window.__BRAND_NOME) localStorage.setItem('hw_site_nome', window.__BRAND_NOME);
-    } catch (e) {}
-  </script>
 </head>
 <body>
 
   <div class="xmas-snow" aria-hidden="true"></div>
-
-  <div id="global-loading" class="global-loading hidden">
-    <div class="loading-spinner"></div>
-  </div>
-
   <div id="toast-container" class="toast-container"></div>
 
   <div id="app">
-    <section id="page-landing"  class="page"></section>
-    <section id="page-login"    class="page"></section>
-    <section id="page-cadastro" class="page"></section>
-    <section id="page-painel"   class="page"></section>
+    <!-- TELA 1: LANDING -->
+    <section id="page-landing" class="page active">
+      <div class="subway-home tower-copa-landing">
+        
+        <nav class="lnd-nav">
+          <div class="lnd-nav-brand">
+            <img src="images/1_utils.png" alt="Subway Natal" class="brand-logo-img" onerror="this.style.display='none'">
+          </div>
+          <div class="lnd-nav-menu">
+            <button class="lnd-nav-link" onclick="goTo('login')">Entrar</button>
+            <button class="lnd-cta-sm" onclick="goTo('cadastro')">Cadastrar</button>
+          </div>
+        </nav>
 
-    <!-- Página do jogo já montada com iframe -->
+        <div class="lnd-hero">
+          <div class="lnd-hero-inner">
+            <div class="lnd-hero-left">
+              
+              <div class="lnd-live-badge">
+                <span class="lnd-live-dot"></span>
+                DESAFIO SUBWAY SURF
+              </div>
+
+              <h1 class="lnd-title-copa">
+                <span class="lnd-title-line lnd-t-w">🎅 AQUI NÃO É SÓ SORTE.</span>
+                <span class="lnd-title-line lnd-t-g">SUA HABILIDADE</span>
+                <span class="lnd-title-line lnd-t-gn">FAZ A DIFERENÇA.</span>
+              </h1>
+
+              <p class="lnd-sub">
+                Corra pelos trilhos, desvie dos obstáculos e <strong>supere seu recorde.</strong>
+              </p>
+
+              <div class="lnd-actions">
+                <button class="lnd-cta-btn" onclick="irParaJogo()">
+                  ▶ JOGAR AGORA <span class="lnd-cta-chevron">›</span>
+                </button>
+                <button class="lnd-ghost-btn" onclick="goTo('login')">Já tenho conta →</button>
+              </div>
+
+              <div class="lnd-trust">
+                <div class="lnd-trust-item">✓ RESULTADO NA HORA</div>
+                <div class="lnd-trust-item">✓ 18+ JOGUE COM RESPONSABILIDADE</div>
+                <div class="lnd-trust-item">✓ O DESAFIO COMEÇA AGORA!</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TELA 2: LOGIN -->
+    <section id="page-login" class="page">
+      <div class="auth-page">
+        <div class="auth-card">
+          <div class="auth-logo">Subway Natal</div>
+          <div class="auth-title">Entrar na conta</div>
+          <div class="auth-sub">Acesse para jogar e sacar seus prêmios</div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" id="login-email" class="form-input" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input type="password" id="login-senha" class="form-input" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary btn-full" onclick="fazerLogin()">Entrar</button>
+          <div class="auth-footer">Não tem conta? <a onclick="goTo('cadastro')">Cadastre-se</a></div>
+          <div class="auth-footer"><a onclick="goTo('landing')">← Voltar</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: CADASTRO -->
+    <section id="page-cadastro" class="page">
+      <div class="auth-page">
+        <div class="auth-card">
+          <div class="auth-logo">Subway Natal</div>
+          <div class="auth-title">Criar conta</div>
+          <div class="auth-sub">Comece a correr e ganhar agora</div>
+          <div class="form-group">
+            <label class="form-label">Nome</label>
+            <input type="text" id="cad-nome" class="form-input" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" id="cad-email" class="form-input" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input type="password" id="cad-senha" class="form-input" placeholder="Crie uma senha">
+          </div>
+          <button class="btn btn-primary btn-full" onclick="fazerCadastro()">Cadastrar</button>
+          <div class="auth-footer">Já tem conta? <a onclick="goTo('login')">Entrar</a></div>
+          <div class="auth-footer"><a onclick="goTo('landing')">← Voltar</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: PAINEL -->
+    <section id="page-painel" class="page">
+      <div class="painel-content">
+        <div class="navbar" style="border-radius:16px;margin-bottom:20px">
+          <div class="navbar-brand">Subway Natal</div>
+          <div class="navbar-menu">
+            <div class="balance-badge" id="painel-saldo">R$ 0,00</div>
+            <button class="btn btn-outline btn-sm" onclick="sair()">Sair</button>
+          </div>
+        </div>
+        <div class="painel-grid">
+          <div class="game-card">
+            <div class="game-card-title">Jogar agora</div>
+            <div class="game-card-sub">Escolha o valor e entre na pista</div>
+            <div class="input-money-wrap">
+              <span class="input-money-prefix">R$</span>
+              <input type="number" id="valor-aposta" class="form-input input-money" value="5" min="1">
+            </div>
+            <button class="btn btn-green btn-full" onclick="irParaJogo()">▶ Entrar no jogo</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Últimas atividades</div>
+            <div class="tx-list">
+              <div class="tx-item">
+                <div class="tx-icon bonus">🎁</div>
+                <div class="tx-info">
+                  <div class="tx-desc">Bônus de boas-vindas</div>
+                  <div class="tx-date">Hoje</div>
+                </div>
+                <div class="tx-valor pos">+ R$ 10,00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 5: JOGO (placeholder por enquanto) -->
     <section id="page-jogo" class="page">
       <div class="jogo-page">
         <div class="jogo-hud">
+          <button class="btn btn-outline btn-sm" onclick="goTo('painel')">← Voltar</button>
           <div class="hud-item">
             <span class="hud-label">Saldo</span>
             <span class="hud-value green" id="hud-saldo">R$ 0,00</span>
           </div>
           <div class="hud-item">
             <span class="hud-label">Aposta</span>
-            <span class="hud-value pink" id="hud-aposta">R$ 0,00</span>
-          </div>
-          <div class="hud-progress">
-            <div class="progress-bar"><div class="progress-fill" id="hud-progresso" style="width:0%"></div></div>
+            <span class="hud-value pink" id="hud-aposta">R$ 5,00</span>
           </div>
         </div>
-        <div class="jogo-iframe-wrap">
-          <iframe
-            id="game-frame"
-            src="subway/game/index.html"
-            title="Subway Natal — Jogo"
-            allow="fullscreen; autoplay; gamepad"
-            loading="eager"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+        <div class="jogo-iframe-wrap" style="display:flex;align-items:center;justify-content:center;flex-direction:column;background:#02060e;color:#fff;text-align:center;padding:20px">
+          <h2 style="font-family:'Anton',sans-serif;font-size:38px;margin-bottom:10px;color:#ff7518">JOGO EM BREVE</h2>
+          <p style="color:#aaa;max-width:400px;margin:0 auto 20px">O modo 3D será conectado na próxima etapa. Por enquanto, use o painel para simular sua aposta.</p>
+          <button class="btn btn-primary" onclick="goTo('painel')">Voltar ao Painel</button>
         </div>
       </div>
     </section>
   </div>
 
-  <script>window.__ASSET_V = "88";</script>
-  <script src="js/utils.js?v=88" defer></script>
-  <script src="js/api.js?v=88" defer></script>
-  <script src="js/landing.js?v=88" defer></script>
-  <script src="js/login.js?v=88" defer></script>
-  <script src="js/cadastro.js?v=88" defer></script>
-  <script src="js/app.js?v=88" defer></script>
+  <script>
+    let usuario = JSON.parse(localStorage.getItem('sn_user') || 'null');
+    let saldo = parseFloat(localStorage.getItem('sn_saldo') || '0');
 
+    function atualizarSaldo() {
+      const formatado = saldo.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const ps = document.getElementById('painel-saldo');
+      const hs = document.getElementById('hud-saldo');
+      if (ps) ps.textContent = formatado;
+      if (hs) hs.textContent = formatado;
+    }
+
+    function goTo(page) {
+      if ((page === 'painel' || page === 'jogo') && !usuario) page = 'login';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
+      window.scrollTo(0, 0);
+      atualizarSaldo();
+    }
+
+    function irParaJogo() {
+      if (!usuario) { goTo('login'); return; }
+      goTo('jogo');
+    }
+
+    function fazerLogin() {
+      const email = document.getElementById('login-email').value.trim();
+      const senha = document.getElementById('login-senha').value.trim();
+      if (!email || !senha) { alert('Preencha e-mail e senha'); return; }
+      usuario = { email };
+      localStorage.setItem('sn_user', JSON.stringify(usuario));
+      if (!saldo) { saldo = 10; localStorage.setItem('sn_saldo', saldo); }
+      goTo('painel');
+    }
+
+    function fazerCadastro() {
+      const nome = document.getElementById('cad-nome').value.trim();
+      const email = document.getElementById('cad-email').value.trim();
+      const senha = document.getElementById('cad-senha').value.trim();
+      if (!nome || !email || !senha) { alert('Preencha todos os campos'); return; }
+      usuario = { nome, email };
+      localStorage.setItem('sn_user', JSON.stringify(usuario));
+      saldo = 10;
+      localStorage.setItem('sn_saldo', saldo);
+      goTo('painel');
+    }
+
+    function sair() {
+      usuario = null;
+      localStorage.removeItem('sn_user');
+      goTo('landing');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      atualizarSaldo();
+      const aposta = document.getElementById('valor-aposta');
+      if (aposta) {
+        aposta.addEventListener('input', () => {
+          const val = parseFloat(aposta.value) || 0;
+          const ha = document.getElementById('hud-aposta');
+          if (ha) ha.textContent = val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        });
+      }
+    });
+  </script>
 </body>
 </html>
