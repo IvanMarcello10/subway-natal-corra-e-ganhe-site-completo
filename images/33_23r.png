@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Subway Natal — Corra e Ganhe</title>
+  <meta name="description" content="Subway Natal: corra pelos trilhos nevados, desvie dos obstáculos e dispute prêmios com saque via PIX.">
+  <meta name="theme-color" content="#060a12">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&amp;display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,800;1,900&amp;display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="images/natal/fundocelular.webp" media="(max-width: 899px)">
+  <link rel="preload" as="image" href="images/natal/fundo.webp" media="(min-width: 900px)">
+  <link rel="preload" as="image" href="/uploads/logos/logo_1794343963_f9e54212.png">
+  <link rel="prefetch" as="script" href="subway/game/js/dependencies.bundle.js?v=n4">
+  <link rel="prefetch" as="script" href="subway/game/js/index.js?v=69">
+
+  <link rel="stylesheet" href="css/style.css?v=88">
+  <link rel="stylesheet" href="css/copa-tower-theme.css?v=88">
+  <link rel="stylesheet" href="css/reference-home.css?v=88">
+  <link rel="stylesheet" href="css/auth-premium.css?v=88">
+  <link rel="stylesheet" href="css/natal-theme.css?v=88">
+  <link rel="icon" href="/uploads/logos/logo_1794343963_f9e54212.png">
+
+  <style>
+    html,body{margin:0;background:#060a12;color:#e8f5ff}
+    .page{display:none}.page.active{display:block}
+  </style>
+  <script>
+    window.__BRAND_LOGO = "/uploads/logos/logo_1794343963_f9e54212.png";
+    window.__BRAND_NOME = "Subway Natal";
+    try {
+      if (window.__BRAND_LOGO) localStorage.setItem('hw_site_logo', window.__BRAND_LOGO);
+      if (window.__BRAND_NOME) localStorage.setItem('hw_site_nome', window.__BRAND_NOME);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <div class="xmas-snow" aria-hidden="true"></div>
+
+  <div id="global-loading" class="global-loading hidden">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <div id="app">
+    <section id="page-landing"  class="page"></section>
+    <section id="page-login"    class="page"></section>
+    <section id="page-cadastro" class="page"></section>
+    <section id="page-painel"   class="page"></section>
+    <section id="page-jogo"     class="page"></section>
+  </div>
+
+  <script>window.__ASSET_V = "88";</script>
+  <script src="js/utils.js?v=88" defer></script>
+  <script src="js/api.js?v=88" defer></script>
+  <script src="js/landing.js?v=88" defer></script>
+  <script src="js/login.js?v=88" defer></script>
+  <script src="js/cadastro.js?v=88" defer></script>
+  <script src="js/app.js?v=88" defer></script>
+
+</body>
+</html>

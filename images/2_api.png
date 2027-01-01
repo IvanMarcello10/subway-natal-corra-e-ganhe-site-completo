@@ -1,0 +1,179 @@
+// ─── Domain Lock: Removido para funcionar em qualquer domínio ─────────────────
+// Bloqueio de domínio desativado pelo usuário.
+
+// ─── API Client ───────────────────────────────────────────────────────────────
+const API = (() => {
+  const BASE = '/api';
+
+  function getToken() {
+    return localStorage.getItem('hw_token');
+  }
+  function setToken(t) {
+    if (t) localStorage.setItem('hw_token', t);
+    else   localStorage.removeItem('hw_token');
+  }
+  function clearToken() {
+    localStorage.removeItem('hw_token');
+    localStorage.removeItem('hw_user');
+  }
+
+  function saveUser(u) {
+    if (u) localStorage.setItem('hw_user', JSON.stringify(u));
+  }
+  function getUser() {
+    try { return JSON.parse(localStorage.getItem('hw_user') || 'null'); } catch { return null; }
+  }
+
+  async function request(method, path, body = null, auth = true) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (auth) {
+      const token = getToken();
+      if (!token) {
+        clearToken();
+        window.location.hash = '#login';
+        throw new Error('Sessão expirada. Faça login novamente.');
+      }
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const opts = { method, headers };
+    if (body && method !== 'GET') opts.body = JSON.stringify(body);
+
+    const res = await fetch(BASE + path, opts);
+    const data = await res.json().catch(() => ({}));
+
+    if (res.status === 401) {
+      if (auth) {
+        // Só redireciona para login em chamadas autenticadas (não no próprio login)
+        clearToken();
+        window.location.hash = '#login';
+      }
+      throw new Error(data.error || 'Sessão expirada.');
+    }
+    if (!res.ok) {
+      throw new Error(data.error || `Erro ${res.status}`);
+    }
+    return data;
+  }
+
+  // ── Auth ─────────────────────────────────────────────────────────────────
+  async function login(email, senha) {
+    const data = await request('POST', '/auth/login', { email, senha }, false);
+    setToken(data.token);
+    saveUser(data.user);
+    return data;
+  }
+
+  async function register(payload) {
+    const data = await request('POST', '/auth/register', payload, false);
+    setToken(data.token);
+    saveUser(data.user);
+    return data;
+  }
+
+  async function me() {
+    const data = await request('GET', '/auth/me');
+    saveUser(data.user);
+    return data;
+  }
+
+  // ── User ─────────────────────────────────────────────────────────────────
+  async function dashboard() {
+    return request('GET', '/user/dashboard');
+  }
+  async function salvarPix(chave_pix, cpf) {
+    return request('PUT', '/user/pix', { chave_pix, cpf });
+  }
+  async function alterarSenha(senha_atual, senha_nova) {
+    return request('PUT', '/user/senha', { senha_atual, senha_nova });
+  }
+
+  // ── Game ─────────────────────────────────────────────────────────────────
+  async function gameConfigs() {
+    return request('GET', '/game/configs');
+  }
+  async function iniciarPartida(valor_entrada, multiplicador_meta) {
+    return request('POST', '/game/iniciar', { valor_entrada, multiplicador_meta });
+  }
+  async function finalizarPartida(partida_id, plataformas_passadas, resgatou) {
+    return request('POST', '/game/finalizar', { partida_id, plataformas_passadas, resgatou });
+  }
+  async function syncProgressoPartida(partida_id, plataformas_passadas) {
+    return request('POST', '/game/sync-progresso', { partida_id, plataformas_passadas });
+  }
+  async function partidaPendente() {
+    return request('GET', '/game/pendente');
+  }
+  async function desistirPartida(partida_id, plataformas_passadas) {
+    return request('POST', '/game/desistir', { partida_id, plataformas_passadas });
+  }
+
+  // ── Financeiro ───────────────────────────────────────────────────────────
+  async function depositoInfo() {
+    return request('GET', '/user/deposito-info');
+  }
+  async function deposito(valor, cpf, cupom_codigo) {
+    return request('POST', '/financeiro/deposito', { valor, cpf, cupom_codigo });
+  }
+  async function depositoStatus(txid) {
+    return request('GET', `/financeiro/deposito/status/${txid}`);
+  }
+  async function depositoExitBonus(txid) {
+    return request('POST', '/financeiro/deposito/exit-bonus', { txid });
+  }
+  async function saque(valor, chave_pix, cpf, tipo_chave_pix) {
+    return request('POST', '/financeiro/saque', { valor, chave_pix, cpf, tipo_chave_pix });
+  }
+  async function saqueAfiliado(valor, chave_pix, cpf, tipo_chave_pix) {
+    return request('POST', '/financeiro/saque-afiliado', { valor, chave_pix, cpf, tipo_chave_pix });
+  }
+  async function historico(pagina = 1, limite = 20) {
+    return request('GET', `/financeiro/historico?pagina=${pagina}&limite=${limite}`);
+  }
+  async function meusSaques() {
+    return request('GET', '/financeiro/meus-saques');
+  }
+
+  // ── Indicação ────────────────────────────────────────────────────────────
+  async function indicacaoInfo() {
+    return request('GET', '/indicacao/info');
+  }
+
+  // ── Suporte ──────────────────────────────────────────────────────────────
+  async function suporteLinks() {
+    return request('GET', '/user/suporte');
+  }
+
+  // ── Missões ──────────────────────────────────────────────────────────────
+  async function listarMissoes() {
+    return request('GET', '/user/missoes');
+  }
+  async function resgatarMissao(mission, value) {
+    return request('POST', '/user/missoes', { mission, value });
+  }
+
+  // ── Cupons ───────────────────────────────────────────────────────────────
+  async function validarCupom(codigo) {
+    return request('POST', '/cupons/validar', { codigo });
+  }
+
+  // ── Gerente ──────────────────────────────────────────────────────────────
+  async function gerentePainel() {
+    return request('GET', '/gerente/painel');
+  }
+  async function gerenteDemo(nome, telefone, senha) {
+    return request('POST', '/gerente/demo', { nome, telefone, senha });
+  }
+
+  return {
+    getToken, setToken, clearToken, getUser, saveUser,
+    get: (path) => request('GET', path),
+    post: (path, body) => request('POST', path, body),
+    login, register, me,
+    dashboard, salvarPix, alterarSenha, depositoInfo,
+    gameConfigs, iniciarPartida, finalizarPartida, syncProgressoPartida, partidaPendente, desistirPartida,
+    deposito, depositoStatus, depositoExitBonus, saque, saqueAfiliado, historico, meusSaques,
+    indicacaoInfo, suporteLinks, listarMissoes, resgatarMissao,
+    validarCupom,
+  };
+})();

@@ -1,0 +1,126 @@
+// ─── Login Page — premium shell ───────────────────────────────────────────────
+function renderLogin(el) {
+  el.innerHTML = `
+    <div class="auth-shell auth-shell--solo">
+      <div class="auth-panel">
+        <div class="auth-logo brand-logo-wrap" data-logo-only>
+          <img class="brand-logo-img" src="${typeof getBrandLogoUrl === 'function' ? getBrandLogoUrl() : '/images/natal/logo-natal.png'}" alt="" height="44" decoding="async"/>
+        </div>
+
+        <h2 class="auth-title">Entrar na conta</h2>
+        <p class="auth-sub">Bem-vindo de volta. Acesse para jogar e sacar via PIX.</p>
+
+        <form id="login-form" novalidate>
+          <div class="auth-group lgn-group">
+            <label class="auth-label lgn-label" for="l-email">E-mail</label>
+            <div class="auth-field lgn-input-wrap">
+              <span class="auth-field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <input id="l-email" class="auth-input lgn-input" type="email" placeholder="seu@email.com" autocomplete="email" inputmode="email" />
+            </div>
+            <span class="auth-error lgn-error" id="l-email-err"></span>
+          </div>
+
+          <div class="auth-group lgn-group">
+            <label class="auth-label lgn-label" for="l-senha">Senha</label>
+            <div class="auth-field lgn-input-wrap">
+              <span class="auth-field-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input id="l-senha" class="auth-input lgn-input has-icon" type="password" placeholder="Sua senha" autocomplete="current-password" />
+              <span class="auth-eye lgn-eye" id="l-toggle-pwd" role="button" tabindex="0" aria-label="Mostrar senha">
+                <svg id="l-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+            <span class="auth-error lgn-error" id="l-senha-err"></span>
+          </div>
+
+          <div class="auth-forgot lgn-forgot">Esqueci minha senha</div>
+
+          <button type="submit" class="auth-btn lgn-btn" id="l-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <polyline points="10 17 15 12 10 7"/>
+              <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            ENTRAR
+          </button>
+        </form>
+
+        <div class="auth-footer lgn-footer">
+          Não tem conta? <a onclick="navigate('#cadastro')">Cadastre-se grátis</a>
+        </div>
+        <button type="button" class="auth-back lgn-back" onclick="navigate('#landing')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
+          Voltar ao início
+        </button>
+        <div class="auth-trust">
+          <span>SAQUE PIX</span>
+          <span>18+</span>
+          <span>JOGUE COM RESPONSABILIDADE</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const form      = document.getElementById('login-form');
+  const emailEl   = document.getElementById('l-email');
+  const senhaEl   = document.getElementById('l-senha');
+  const btn       = document.getElementById('l-btn');
+  const togglePwd = document.getElementById('l-toggle-pwd');
+
+  const eyeSVG    = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+  const eyeOffSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+  emailEl.addEventListener('input', () => _lgnClearErr(emailEl, 'l-email-err'));
+
+  togglePwd.addEventListener('click', () => {
+    const show = senhaEl.type === 'password';
+    senhaEl.type = show ? 'text' : 'password';
+    togglePwd.innerHTML = show ? eyeOffSVG : eyeSVG;
+  });
+
+  senhaEl.addEventListener('input', () => _lgnClearErr(senhaEl, 'l-senha-err'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const email = emailEl.value.trim().toLowerCase();
+    const senha = senhaEl.value;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      _lgnSetErr(emailEl, 'l-email-err', 'Informe um e-mail válido.'); valid = false;
+    }
+    if (!senha) {
+      _lgnSetErr(senhaEl, 'l-senha-err', 'Informe sua senha.'); valid = false;
+    }
+    if (!valid) return;
+
+    btn.disabled = true;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="animation:spin .7s linear infinite"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.06-8.5"/></svg> Entrando...`;
+
+    try {
+      await API.login(email, senha);
+      showToast('Login realizado! Bem-vindo de volta!', 'success');
+      setTimeout(() => navigate('#painel'), 500);
+    } catch (err) {
+      showToast(err.message, 'error');
+      _lgnSetErr(emailEl, 'l-email-err', err.message);
+      btn.disabled = false;
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> ENTRAR`;
+    }
+  });
+}
+
+function _lgnSetErr(inputEl, errId, msg) {
+  inputEl.classList.add('error');
+  const el = document.getElementById(errId);
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+function _lgnClearErr(inputEl, errId) {
+  inputEl.classList.remove('error');
+  const el = document.getElementById(errId);
+  if (el) el.style.display = 'none';
+}

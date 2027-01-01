@@ -1,0 +1,352 @@
+// ─── Landing Page — layout Helix Dark, tema Subway ───────────────────────────
+function renderLanding(el) {
+  el.innerHTML = `
+    <div class="tower-copa-landing subway-home">
+    <nav class="lnd-nav" aria-label="Principal">
+      <div class="lnd-nav-brand brand-logo-wrap" data-logo-only>
+        <img class="brand-logo-img" src="${typeof getBrandLogoUrl === 'function' ? getBrandLogoUrl() : '/images/natal/logo-natal.png'}" alt="" height="40" decoding="async"/>
+      </div>
+      <div class="lnd-nav-menu">
+        <button type="button" class="lnd-nav-link" id="lnd-btn-entrar">Entrar</button>
+        <button type="button" class="lnd-cta-sm" id="lnd-btn-cadastrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          Cadastrar
+        </button>
+      </div>
+    </nav>
+
+    <div class="lnd-hero">
+      <div class="lnd-copa-confetti" aria-hidden="true"></div>
+      <div class="lnd-orbs" aria-hidden="true">
+        <div class="lnd-orb" style="width:520px;height:520px;top:-180px;left:-140px;background:rgba(255,117,24,0.09)"></div>
+        <div class="lnd-orb" style="width:380px;height:380px;bottom:2%;right:-100px;background:rgba(255, 31, 53,0.10);animation-delay:2.5s"></div>
+        <div class="lnd-orb" style="width:280px;height:280px;top:40%;left:32%;background:rgba(255,255,255,0.04);animation-delay:5s"></div>
+      </div>
+
+      <div class="lnd-hero-inner">
+        <div class="lnd-hero-left anim-slide">
+          <div class="lnd-live-badge">
+            <span class="lnd-live-dot"></span>
+            🎮 DESAFIO SUBWAY SURF
+          </div>
+
+          <h1 class="lnd-title lnd-title-copa">
+            <span class="lnd-title-line"><span class="lnd-t-w">AQUI NÃO É SÓ SORTE.</span></span>
+            <span class="lnd-title-line"><span class="lnd-t-g">SUA HABILIDADE</span></span>
+            <span class="lnd-title-line"><span class="lnd-t-gn">FAZ A DIFERENÇA.</span></span>
+          </h1>
+
+          <p class="lnd-sub">
+            Corra pelos trilhos, desvie dos obstáculos e
+            <strong>supere seu recorde.</strong>
+          </p>
+
+          <div class="brand-promo" style="display:none;margin-bottom:12px;background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(16,185,129,.1));border:1px solid rgba(34,197,94,.3);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;color:#4ade80;text-align:center"></div>
+
+          <div class="lnd-actions">
+            <button type="button" class="lnd-cta-btn" id="btn-jogar-gratis">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="btn-jogar-label">JOGAR AGORA</span>
+              <span class="lnd-cta-chevron" aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="lnd-ghost-btn" id="lnd-btn-conta">Já tenho conta &rarr;</button>
+          </div>
+
+          <div class="lnd-trust">
+            <span class="lnd-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+              RESULTADO NA HORA
+            </span>
+            <span class="lnd-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+              18+ JOGUE COM RESPONSABILIDADE
+            </span>
+            <span class="lnd-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+              O DESAFIO COMEÇA AGORA!
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lnd-stats sh-below">
+      <div class="sh-stats-inner">
+        <div class="lnd-stat">
+          <div class="sh-stat-ico" aria-hidden="true">🎅</div>
+          <div class="lnd-stat-val" id="stat-online">0</div>
+          <div class="lnd-stat-lbl">JOGADORES NOS TRILHOS</div>
+        </div>
+        <div class="lnd-stat">
+          <div class="sh-stat-ico" aria-hidden="true">🎁</div>
+          <div class="lnd-stat-val" id="stat-pago">R$ 0</div>
+          <div class="lnd-stat-lbl">PRÊMIOS HOJE</div>
+        </div>
+        <div class="lnd-stat">
+          <div class="sh-stat-ico" aria-hidden="true">🏆</div>
+          <div class="lnd-stat-val" id="stat-maior">R$ 0</div>
+          <div class="lnd-stat-lbl">MAIOR PRÊMIO HOJE</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="lnd-how sh-below">
+      <div class="lnd-container">
+        <div class="lnd-section-head">
+          <span class="sh-eyebrow">COMO JOGAR</span>
+          <h2>Três passos até o prêmio</h2>
+          <p>Do depósito ao PIX — simples, rápido e transparente.</p>
+        </div>
+        <div class="lnd-how-grid sh-how-rail">
+          <div class="lnd-how-card anim-slide" style="animation-delay:.1s">
+            <div class="lnd-how-num">01</div>
+            <div class="lnd-how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h3>Defina sua aposta</h3>
+            <p>Escolha o valor da corrida e prepare-se para disputar nos trilhos.</p>
+          </div>
+          <div class="lnd-how-card anim-slide" style="animation-delay:.2s">
+            <div class="lnd-how-num">02</div>
+            <div class="lnd-how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3>Corra e desvie</h3>
+            <p>Fuja do guarda, desvie de trens e obstáculos e avance até a meta.</p>
+          </div>
+          <div class="lnd-how-card anim-slide" style="animation-delay:.3s">
+            <div class="lnd-how-num">03</div>
+            <div class="lnd-how-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <h3>Resgate no PIX</h3>
+            <p>Bata a meta, resgate o prêmio e saque via PIX na hora.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lnd-test sh-below">
+      <div class="lnd-container">
+        <div class="lnd-section-head">
+          <span class="sh-eyebrow">COMUNIDADE</span>
+          <h2>Quem já correu e ganhou</h2>
+          <p>Histórias reais de quem ganhou presente nos trilhos.</p>
+        </div>
+        <div class="lnd-test-grid">
+          <article class="lnd-test-card anim-slide">
+            <div class="lnd-test-stars">★★★★★</div>
+            <p class="lnd-test-text">"Comecei com pouco e em poucas corridas já tinha lucro. O ritmo vicia e o PIX cai rápido."</p>
+            <div class="lnd-test-author">
+              <div class="lnd-test-avatar" style="background:linear-gradient(135deg,#c2410c,#ffb347)">A</div>
+              <div>
+                <div class="lnd-test-name">Ana Paula S.</div>
+                <div class="lnd-test-since">Jogadora desde janeiro</div>
+              </div>
+            </div>
+          </article>
+          <article class="lnd-test-card anim-slide" style="animation-delay:.15s">
+            <div class="lnd-test-stars">★★★★★</div>
+            <p class="lnd-test-text">"Sempre curti corrida infinita. Agora ainda ganho dinheiro nos trilhos. Já saquei mais de R$300 esse mês."</p>
+            <div class="lnd-test-author">
+              <div class="lnd-test-avatar" style="background:linear-gradient(135deg,#ec3144,#ff7518)">C</div>
+              <div>
+                <div class="lnd-test-name">Carlos M.</div>
+                <div class="lnd-test-since">Jogador frequente</div>
+              </div>
+            </div>
+          </article>
+          <article class="lnd-test-card anim-slide" style="animation-delay:.3s">
+            <div class="lnd-test-stars">★★★★★</div>
+            <p class="lnd-test-text">"Indicação funciona de verdade. Já ganhei comissão só chamando amigos — transparente e confiável."</p>
+            <div class="lnd-test-author">
+              <div class="lnd-test-avatar" style="background:linear-gradient(135deg,#ff1f35,#ff7518)">L</div>
+              <div>
+                <div class="lnd-test-name">Lucas R.</div>
+                <div class="lnd-test-since">4 amigos indicados</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lnd-cta-sec sh-below">
+      <div class="sh-cta-glow" aria-hidden="true"></div>
+      <div class="sh-cta-panel">
+        <span class="sh-eyebrow">COMECE AGORA</span>
+        <h2>Pronto para correr nos trilhos?</h2>
+        <p>Crie sua conta, deposite a partir do mínimo e dispute seu prêmio em tempo real.</p>
+        <button type="button" class="lnd-cta-btn" id="lnd-cta-final">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          CRIAR CONTA GRÁTIS
+        </button>
+      </div>
+    </section>
+
+    <footer class="lnd-footer sh-below">
+      <div class="sh-footer-top">
+        <div class="lnd-footer-brand brand-logo-wrap" data-logo-only>
+          <img class="brand-logo-img" src="${typeof getBrandLogoUrl === 'function' ? getBrandLogoUrl() : '/images/natal/logo-natal.png'}" alt="" height="36" decoding="async"/>
+        </div>
+        <div class="lnd-footer-links">
+          <a href="#" onclick="navigate('#landing');return false">Início</a>
+          <a href="#" onclick="navigate('#cadastro');return false">Cadastrar</a>
+          <a href="#" onclick="navigate('#login');return false">Entrar</a>
+          <a href="#">Termos de uso</a>
+        </div>
+      </div>
+      <div class="lnd-footer-warning">
+        Jogo de entretenimento com apostas. Jogue com responsabilidade. Proibido para menores de 18 anos.
+      </div>
+      <p class="lnd-footer-copy">© 2026 <span class="brand-name">Subway Natal</span>. Todos os direitos reservados.</p>
+    </footer>
+    </div>
+  `;
+
+  const loggedIn = !!(window.API && typeof API.getToken === 'function' && API.getToken());
+  const loggedUser = loggedIn && typeof API.getUser === 'function' ? (API.getUser() || {}) : {};
+
+  // Auth nav
+  const btnEntrar = document.getElementById('lnd-btn-entrar');
+  const btnCad = document.getElementById('lnd-btn-cadastrar');
+  const btnConta = document.getElementById('lnd-btn-conta');
+  if (loggedIn) {
+    if (btnEntrar) {
+      btnEntrar.textContent = loggedUser.nome ? String(loggedUser.nome).split(' ')[0] : 'Conta';
+      btnEntrar.addEventListener('click', () => navigate('#painel'));
+    }
+    if (btnCad) {
+      btnCad.innerHTML = 'JOGAR';
+      btnCad.addEventListener('click', () => navigate('#painel'));
+    }
+    if (btnConta) {
+      btnConta.textContent = 'Ir para o painel →';
+      btnConta.addEventListener('click', () => navigate('#painel'));
+    }
+  } else {
+    if (btnEntrar) btnEntrar.addEventListener('click', () => navigate('#login'));
+    if (btnCad) btnCad.addEventListener('click', () => navigate('#cadastro'));
+    if (btnConta) btnConta.addEventListener('click', () => navigate('#login'));
+  }
+
+  const featureCta = document.getElementById('lnd-feature-cta');
+  if (featureCta) featureCta.addEventListener('click', () => navigate(loggedIn ? '#painel' : '#cadastro'));
+  const ctaFinal = document.getElementById('lnd-cta-final');
+  if (ctaFinal) ctaFinal.addEventListener('click', () => navigate(loggedIn ? '#painel' : '#cadastro'));
+
+  setTimeout(() => {
+    const elOnline = document.getElementById('stat-online');
+    const elPago   = document.getElementById('stat-pago');
+    const elMaior  = document.getElementById('stat-maior');
+    if (typeof animateNumber === 'function') {
+      if (elOnline) animateNumber(elOnline, 0, 1847 + Math.floor(Math.random() * 200));
+      if (elPago)   animateNumber(elPago,   0, 8420, 1400, v => 'R$ ' + Math.round(v).toLocaleString('pt-BR'));
+      if (elMaior)  animateNumber(elMaior,  0, 700,  1000, v => 'R$ ' + Math.round(v).toLocaleString('pt-BR'));
+    }
+  }, 300);
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    let ref = urlParams.get('ref') || urlParams.get('rlink') || urlParams.get('code');
+    if (!ref) {
+      const hash = window.location.hash || '';
+      const qIdx = hash.indexOf('?');
+      if (qIdx >= 0) {
+        const hp = new URLSearchParams(hash.slice(qIdx + 1));
+        ref = hp.get('ref') || hp.get('rlink');
+      }
+    }
+    if (ref) {
+      sessionStorage.setItem('ref_code', ref.trim());
+      try { localStorage.setItem('hw_ref_code', ref.trim()); } catch (_) {}
+    }
+  } catch (_) {}
+
+  let demoAtivo = true;
+  const cfgReady = (typeof getPublicConfig === 'function'
+    ? getPublicConfig()
+    : fetch('/api/public/config').then(r => r.ok ? r.json() : {})
+  ).catch(() => ({}))
+    .then(cfg => {
+      const nome = cfg.site_nome || 'Subway Natal';
+      document.querySelectorAll('.brand-name').forEach(node => {
+        if (node.closest('[data-logo-only], .lnd-nav-brand, .pnl-logo')) return;
+        node.textContent = nome;
+      });
+      document.title = nome + ' - Corra e ganhe';
+      const logo = (cfg.site_logo_url || cfg.site_logo || (typeof getBrandLogoUrl === 'function' ? getBrandLogoUrl() : '') || '/images/natal/logo-natal.png').trim();
+      if (logo) {
+        if (typeof window !== 'undefined') window.__BRAND_LOGO = logo;
+        try { localStorage.setItem('hw_site_logo', logo); } catch (_) {}
+        if (typeof applyBrandLogoNow === 'function') applyBrandLogoNow(logo, cfg.site_nome || '');
+        else {
+          document.querySelectorAll('.brand-logo-img').forEach(img => {
+            const cur = (img.getAttribute('src') || '').split('?')[0];
+            if (cur !== logo.split('?')[0]) img.src = logo;
+            img.style.display = '';
+          });
+          document.querySelectorAll('.brand-logo-icon').forEach(img => { img.style.display = 'none'; });
+        }
+      }
+      demoAtivo = !(cfg.demo_mode === false || cfg.demo_mode === 0 || cfg.demo_mode === '0');
+      if (cfg.registro_aberto === false || cfg.registro_aberto === '0') {
+        if (btnCad && !loggedIn) btnCad.style.display = 'none';
+        if (ctaFinal && !loggedIn) ctaFinal.style.display = 'none';
+      }
+      return cfg;
+    });
+
+  const btnJogar = document.getElementById('btn-jogar-gratis');
+  if (btnJogar) {
+    btnJogar.addEventListener('click', async function () {
+      const btn = this;
+      btn.disabled = true;
+      try {
+        await cfgReady;
+        if (loggedIn) {
+          navigate('#painel');
+          return;
+        }
+        if (!demoAtivo) {
+          navigate('#cadastro');
+          return;
+        }
+        try {
+          const r = await fetch('/api/game/public-demo-config', { cache: 'no-store' });
+          const cfg = r.ok ? await r.json() : {};
+          sessionStorage.setItem('partida_atual', JSON.stringify({
+            partida_id: 'demo',
+            modo_demo: true,
+            valor_entrada: Number(cfg.valor_entrada || 5),
+            valor_meta: Number(cfg.valor_meta || 20),
+            valor_por_plataforma: Number(cfg.valor_por_plataforma || 0.25),
+            velocidade_jogo: Number(cfg.velocidade_jogo || 80),
+            dificuldade: String(cfg.dificuldade || 'demo'),
+            killer_chance_override: cfg.killer_chance_override != null ? Number(cfg.killer_chance_override) : null
+          }));
+        } catch (_) {
+          sessionStorage.setItem('partida_atual', JSON.stringify({
+            partida_id: 'demo', modo_demo: true, valor_entrada: 5, valor_meta: 10,
+            valor_por_plataforma: 0.25, velocidade_jogo: 80, dificuldade: 'demo'
+          }));
+        }
+        navigate('#jogo');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+}
